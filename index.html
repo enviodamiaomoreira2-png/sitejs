@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Ar Central | Site em Manutenção</title>
+    <!-- Carregando Tailwind CSS para estilização moderna e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carregando fonte Inter do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Configuração customizada do Tailwind para animações e fontes -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'gradient-xy': 'gradient-xy 12s ease infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'wind-flow': 'wind-flow 4s ease-in-out infinite',
+                        'wind-flow-delayed': 'wind-flow 5s ease-in-out 1.5s infinite',
+                        'cloud-drift': 'cloud-drift 8s ease-in-out infinite alternate',
+                        'halo-pulse': 'halo-pulse 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        'gradient-xy': {
+                            '0%, 100%': {
+                                'background-size': '400% 400%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            }
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        'wind-flow': {
+                            '0%': { strokeDashoffset: '180', opacity: '0' },
+                            '30%': { opacity: '0.85' },
+                            '70%': { opacity: '0.85' },
+                            '100%': { strokeDashoffset: '-180', opacity: '0' },
+                        },
+                        'cloud-drift': {
+                            '0%': { transform: 'translateX(-8px)' },
+                            '100%': { transform: 'translateX(8px)' },
+                        },
+                        'halo-pulse': {
+                            '0%, 100%': { transform: 'scale(1)', opacity: '0.45' },
+                            '50%': { transform: 'scale(1.08)', opacity: '0.8' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex items-center justify-center relative overflow-x-hidden selection:bg-indigo-500 selection:text-white">
+
+    <!-- Fundo com gradiente animado e canvas de partículas -->
+    <div class="fixed inset-0 bg-gradient-to-br from-slate-950 via-indigo-950/60 to-slate-900 animate-gradient-xy -z-20"></div>
+    <canvas id="particles-canvas" class="fixed inset-0 w-full h-full pointer-events-none -z-10 opacity-60"></canvas>
+
+    <!-- Luzes ambientes (Glows decorativos) -->
+    <div class="fixed top-1/4 left-1/4 w-64 h-64 sm:w-96 sm:h-96 bg-indigo-600/20 rounded-full blur-3xl -z-10 animate-pulse"></div>
+    <div class="fixed bottom-1/4 right-1/4 w-64 h-64 sm:w-96 sm:h-96 bg-cyan-500/15 rounded-full blur-3xl -z-10 animate-pulse" style="animation-delay: 2s;"></div>
+
+    <!-- Container Principal -->
+    <main class="w-full max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-12 z-10">
+        <!-- Cartão Glassmorphism -->
+        <div class="bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-3xl p-6 sm:p-10 md:p-12 shadow-2xl shadow-indigo-950/50 text-center transition-all duration-500 hover:border-slate-700/80">
+            
+            <!-- Marca / Empresa em Destaque -->
+            <div class="mb-4 sm:mb-6">
+                <div class="inline-flex items-center justify-center gap-2.5 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 shadow-sm shadow-cyan-500/10 mb-3">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span>
+                    </span>
+                    <span class="text-xs font-semibold tracking-widest uppercase text-cyan-300">Em Atualização</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-white to-indigo-300">
+                    JS Ar Central
+                </h2>
+            </div>
+
+            <!-- Ilustração SVG Dinâmica do Cristo Redentor com Vento/Ar e Brilho -->
+            <div class="relative w-56 h-52 sm:w-64 sm:h-60 mx-auto my-4 sm:my-6 flex items-center justify-center animate-float">
+                <!-- Auréola de Luz / Brilho atrás do Cristo -->
+                <div class="absolute w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-gradient-to-tr from-cyan-500/25 via-indigo-400/25 to-white/20 blur-xl animate-halo-pulse"></div>
+
+                <svg class="w-full h-full relative z-10 overflow-visible drop-shadow-[0_10px_25px_rgba(34,211,238,0.2)]" viewBox="0 0 240 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustração estilizada do Cristo Redentor">
+                    <defs>
+                        <!-- Gradiente da Estátua -->
+                        <linearGradient id="cristo-grad" x1="120" y1="25" x2="120" y2="175" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FFFFFF"/>
+                            <stop offset="50%" stop-color="#E0F2FE"/>
+                            <stop offset="100%" stop-color="#93C5FD"/>
+                        </linearGradient>
+                        <!-- Gradiente do Morro do Corcovado -->
+                        <linearGradient id="corcovado-grad" x1="120" y1="168" x2="120" y2="210" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#1E293B"/>
+                            <stop offset="100%" stop-color="#0F172A"/>
+                        </linearGradient>
+                        <!-- Gradiente das Correntes de Ar / Climatização -->
+                        <linearGradient id="wind-grad" x1="20" y1="0" x2="220" y2="0" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/>
+                            <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.9"/>
+                            <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Círculos Concêntricos da Auréola -->
+                    <circle cx="120" cy="76" r="36" stroke="url(#wind-grad)" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
+                    <circle cx="120" cy="76" r="52" stroke="#38BDF8" stroke-width="0.75" opacity="0.25"/>
+
+                    <!-- Correntes de Ar / Brisa Fluida (Remetendo à climatização e vento do Rio) -->
+                    <path d="M 15 62 Q 70 48, 120 62 T 225 56" stroke="url(#wind-grad)" stroke-width="2" stroke-linecap="round" stroke-dasharray="90 90" class="animate-wind-flow"/>
+                    <path d="M 10 105 Q 65 118, 120 102 T 230 110" stroke="url(#wind-grad)" stroke-width="2" stroke-linecap="round" stroke-dasharray="90 90" class="animate-wind-flow-delayed"/>
+                    <path d="M 25 142 Q 80 130, 130 144 T 215 138" stroke="url(#wind-grad)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="70 90" class="animate-wind-flow"/>
+
+                    <!-- Estátua do Cristo Redentor Estilizada -->
+                    <g fill="url(#cristo-grad)">
+                        <!-- Cabeça -->
+                        <circle cx="120" cy="46" r="6.5"/>
+                        <!-- Braços Abertos e Manto -->
+                        <path d="M 46 66 L 106 60 L 113 55 L 127 55 L 134 60 L 194 66 L 194 71 L 135 72 L 131 156 L 109 156 L 105 72 L 46 71 Z"/>
+                        <!-- Detalhes de Dobra do Manto (Linhas sutis) -->
+                        <path d="M 116 66 L 114 154" stroke="#0284C7" stroke-width="1.2" stroke-opacity="0.35" stroke-linecap="round"/>
+                        <path d="M 124 66 L 126 154" stroke="#0284C7" stroke-width="1.2" stroke-opacity="0.35" stroke-linecap="round"/>
+                        <path d="M 75 68 L 106 86" stroke="#0284C7" stroke-width="1.2" stroke-opacity="0.3" stroke-linecap="round"/>
+                        <path d="M 165 68 L 134 86" stroke="#0284C7" stroke-width="1.2" stroke-opacity="0.3" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- Pedestal do Cristo -->
+                    <path d="M 104 156 H 136 L 140 172 H 100 Z" fill="#CBD5E1"/>
+                    <rect x="96" y="172" width="48" height="4" rx="2" fill="#94A3B8"/>
+
+                    <!-- Morro do Corcovado -->
+                    <path d="M 38 205 Q 80 172, 120 175 Q 160 172, 202 205 Z" fill="url(#corcovado-grad)" stroke="#334155" stroke-width="1"/>
+
+                    <!-- Nuvens Flutuantes Suaves -->
+                    <g class="animate-cloud-drift" opacity="0.85">
+                        <path d="M 34 186 H 82 C 86 186, 89 183, 89 179 C 89 175, 86 172, 82 172 C 81 166, 75 162, 69 162 C 63 162, 58 166, 57 171 C 55 170, 52 170, 50 171 C 46 172, 43 175, 43 179 C 38 179, 34 182, 34 186 Z" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1"/>
+                    </g>
+                    <g class="animate-cloud-drift" style="animation-direction: reverse;" opacity="0.85">
+                        <path d="M 152 194 H 204 C 208 194, 211 191, 211 187 C 211 183, 208 180, 204 180 C 203 174, 197 170, 191 170 C 185 170, 180 174, 179 179 C 176 178, 173 178, 171 179 C 167 180, 164 183, 164 187 C 158 187, 152 190, 152 194 Z" fill="#1E293B" stroke="#818CF8" stroke-opacity="0.35" stroke-width="1"/>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Título Principal Exato Solicitado -->
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-indigo-100 to-cyan-200 leading-tight mb-4">
+                Site em manutenção, em algumas horas um novo site no ar
+            </h1>
+
+            <!-- Subtítulo Explicativo -->
+            <p class="text-slate-400 text-sm sm:text-base max-w-lg mx-auto mb-8 leading-relaxed">
+                A <strong class="text-slate-200 font-semibold">JS Ar Central</strong> está preparando uma experiência digital totalmente renovada, mais rápida e moderna para atender você com excelência.
+            </p>
+
+            <!-- Formulário Opcional de Notificação -->
+            <div class="pt-6 border-t border-slate-800/80 max-w-md mx-auto">
+                <p class="text-xs sm:text-sm text-slate-300 mb-3 font-medium">Quer ser avisado assim que o novo site estiver no ar?</p>
+            </div>
+
+        </div>
+
+        <!-- Rodapé Discreto -->
+        <footer class="text-center mt-6 text-xs text-slate-500">
+            &copy; <span id="current-year"></span> <span class="text-slate-400 font-medium">JS Ar Central</span>. Todos os direitos reservados.
+        </footer>
+    </main>
+
+    <!-- Scripts de Interatividade e Animação -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Atualiza o ano atual no rodapé
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // 2. Formulário de Notificação (sem usar alert)
+            const notifyForm = document.getElementById('notify-form');
+            const emailInput = document.getElementById('email-input');
+            const feedbackMessage = document.getElementById('feedback-message');
+
+            notifyForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = emailInput.value.trim();
+                if (!email) return;
+
+                feedbackMessage.textContent = `Perfeito! A JS Ar Central avisará no e-mail ${email} assim que o novo site entrar no ar.`;
+                feedbackMessage.classList.remove('hidden');
+                emailInput.value = '';
+
+                setTimeout(() => {
+                    feedbackMessage.classList.add('hidden');
+                }, 6000);
+            });
+
+            // 3. Sistema de Partículas Suaves no Canvas
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            let particlesArray = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+                initParticles();
+            });
+            resizeCanvas();
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2 + 0.5;
+                    this.speedX = (Math.random() - 0.5) * 0.4;
+                    this.speedY = (Math.random() - 0.5) * 0.4;
+                    this.opacity = Math.random() * 0.5 + 0.1;
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+
+                    if (this.x > canvas.width) this.x = 0;
+                    if (this.x < 0) this.x = canvas.width;
+                    if (this.y > canvas.height) this.y = 0;
+                    if (this.y < 0) this.y = canvas.height;
+                }
+                draw() {
+                    ctx.fillStyle = `rgba(129, 140, 248, ${this.opacity})`;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            function initParticles() {
+                particlesArray = [];
+                const numberOfParticles = Math.min(70, Math.floor((canvas.width * canvas.height) / 18000));
+                for (let i = 0; i < numberOfParticles; i++) {
+                    particlesArray.push(new Particle());
+                }
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < particlesArray.length; i++) {
+                    particlesArray[i].update();
+                    particlesArray[i].draw();
+                }
+                requestAnimationFrame(animateParticles);
+            }
+
+            initParticles();
+            animateParticles();
+        });
+    </script>
+</body>
+</html>
